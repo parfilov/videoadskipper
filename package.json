@@ -1,0 +1,7 @@
+{
+  "name": "videoadskipper",
+  "private": true,
+  "license": "MIT",
+  "scripts": {"test": "node --test tests/*.cjs"},
+  "devDependencies": {"playwright": "1.62.1"}
+}

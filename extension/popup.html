@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Video Ad Skipper</title>
+<link rel="stylesheet" href="popup.css">
+<header><img width="36" height="36" src="icons/48.png" alt=""><div><strong>Video Ad Skipper</strong><small>YouTube · <span id="version"></span></small></div></header>
+<main>
+<label>Пропускать рекламу<input id="skip" type="checkbox" role="switch" disabled></label>
+<label>Отключать звук рекламы<input id="mute" type="checkbox" role="switch" disabled></label>
+</main>
+<section aria-label="Статистика">
+  <div class="totals">
+    <span>Сэкономлено времени</span>
+    <button id="reset" title="Обнулить статистику">Сбросить</button>
+  </div>
+  <strong id="saved" title="Оценка с учётом скорости воспроизведения">0 с</strong>
+  <div class="metrics">
+    <span>Пропущено <b id="count">0</b></span>
+    <span title="Ролики, завершившиеся без доступной кнопки пропуска">Без кнопки <b id="unskippable">0</b></span>
+  </div>
+</section>
+<details>
+  <summary>Журнал диагностики <span id="size">0</span></summary>
+  <p>Последние 200 событий со всех вкладок YouTube. Записи хранятся до перезапуска Chrome.</p>
+  <textarea readonly spellcheck="false" aria-label="События" placeholder="Пока нет записей. Обновите вкладку YouTube."></textarea>
+  <div class="actions">
+    <button id="copy" disabled>Скопировать журнал</button>
+    <button id="clear" disabled>Очистить</button>
+  </div>
+  <small role="status"></small>
+</details>
+<script src="popup.js"></script>
+</html>

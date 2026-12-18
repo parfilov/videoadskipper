@@ -1,0 +1,69 @@
+name: Test and release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      checksum: ${{ steps.build.outputs.checksum }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+      - name: Build and verify the extension
+        id: build
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            python3 tools/package.py --tag "$GITHUB_REF_NAME"
+          else
+            python3 tools/package.py
+          fi
+          cd dist
+          sha256sum -c video-ad-skipper.zip.sha256
+          echo "checksum=$(cut -d ' ' -f1 video-ad-skipper.zip.sha256)" >> "$GITHUB_OUTPUT"
+          unzip -q video-ad-skipper.zip -d unpacked
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - name: Run tests against the extracted ZIP
+        run: EXTENSION_DIR="$PWD/dist/unpacked" npm test
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Rebuild from the tested commit
+        env:
+          CHECKSUM: ${{ needs.test.outputs.checksum }}
+        run: |
+          python3 tools/package.py --tag "$GITHUB_REF_NAME"
+          echo "$CHECKSUM  dist/video-ad-skipper.zip" | sha256sum -c -
+      - name: Publish the extension and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=(--generate-notes)
+          if [[ -f "docs/releases/$GITHUB_REF_NAME.md" ]]; then
+            notes=(--notes-file "docs/releases/$GITHUB_REF_NAME.md")
+          fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "Video Ad Skipper $GITHUB_REF_NAME" "${notes[@]}" \
+            dist/video-ad-skipper.zip dist/video-ad-skipper.zip.sha256

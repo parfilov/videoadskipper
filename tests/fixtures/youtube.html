@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<div id="movie_player" class="ad-showing ad-interrupting">
+  <div class="html5-video-container">
+    <video class="video-stream html5-main-video" muted playsinline></video>
+  </div>
+  <div class="video-ads ytp-ad-module">
+    <div class="ytp-ad-player-overlay-layout__skip-or-preview-container">
+      <div class="ytp-skip-ad" id="skip-ad:1" style="display: none">
+        <button class="ytp-skip-ad-button ytp-skip-ad-button-fix-fullscreen-grid"
+                id="skip-button:2" style="opacity: 0.5">
+          <div class="ytp-skip-ad-button__text">Пропустить</div>
+          <span class="ytp-skip-ad-button__icon"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  const player = document.querySelector('#movie_player');
+  const video = document.querySelector('video');
+  const button = document.querySelector('button');
+  const events = [];
+  async function loadVideo() {
+    const blob = await (await fetch('/ad.webm')).blob();
+    video.src = URL.createObjectURL(blob);
+    await video.play();
+  }
+  button.addEventListener('click', event => {
+    events.push(event.isTrusted ? 'manual' : 'auto');
+    if (event.isTrusted) player.className = '';
+  });
+  video.addEventListener('seeking', () => events.push('seek'));
+  video.addEventListener('ended', () => {
+    events.push('ended');
+    player.className = '';
+  });
+</script>

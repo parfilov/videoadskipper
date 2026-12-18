@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Video Ad Skipper",
+  "description": "Нажимает доступную кнопку пропуска рекламы на YouTube и временно отключает звук рекламы.",
+  "version": "0.2.1",
+  "permissions": ["storage"],
+  "icons": {"16":"icons/16.png","32":"icons/32.png","48":"icons/48.png","128":"icons/128.png"},
+  "action": {"default_popup": "popup.html"},
+  "background": {"service_worker": "worker.js"},
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://youtube.com/*"],
+      "js": ["services/youtube.js", "statistics.js", "controller.js"]
+    }
+  ]
+}
