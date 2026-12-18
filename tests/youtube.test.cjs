@@ -114,13 +114,13 @@ test('YouTube ignores synthetic clicks, skip the visible ad in the background', 
   });
   assert.deepEqual(await tab.evaluate(() => events), ['auto', 'seek', 'ended']);
   await popup.waitForSelector('#count:text-is("1")');
-  await waitForLog(popup, 'После перемотки');
+  await waitForLog(popup, /After seek|После перемотки/);
   const log = await popup.locator('textarea').inputValue();
-  assert.match(log, /Отправлен клик №1/);
-  const delay = Number(log.match(/Повторная проверка через (\d+) мс/)[1]);
+  assert.match(log, /Sent click #1|Отправлен клик №1/);
+  const delay = Number(log.match(/(?:Rechecking after|Повторная проверка через) (\d+) (?:ms|мс)/)[1]);
   assert.ok(delay >= 90 && delay < 650, 'first check after ' + delay + ' ms');
-  assert.match(log, /Запрошена перемотка до 20.00/);
-  assert.match(log, /Реклама закончилась/);
+  assert.match(log, /Requested seek to 20.00|Запрошена перемотка до 20.00/);
+  assert.match(log, /Ad break ended|Реклама закончилась/);
   assert.doesNotMatch(log, /https?:|blob:|fixture/);
 });
 
@@ -132,7 +132,7 @@ test('do not seek after a source change, even if the ad overlay lingers', async 
   });
   await tab.waitForFunction(() => events.includes('auto') && video.currentTime > 1.8, null, {polling: 100});
   assert.equal(await tab.evaluate(() => events.includes('seek')), false);
-  await waitForLog(popup, 'сменился источник');
+  await waitForLog(popup, /source changed|сменился источник/);
   assert.equal(await popup.locator('#count').textContent(), '0');
 });
 
@@ -147,7 +147,7 @@ test('do not seek a known content stream or a video without an available button'
     button.parentElement.style.display = '';
   });
   await tab.waitForFunction(() => events.includes('auto'), null, {polling: 100});
-  await waitForLog(popup, 'источник совпадает с основным видео');
+  await waitForLog(popup, /source matches the main video|источник совпадает с основным видео/);
   await tab.waitForTimeout(1000);
   assert.deepEqual(await tab.evaluate(() => events), ['auto']);
 });
@@ -170,37 +170,38 @@ test('cancel the pending seek when skip is switched off or the button disappears
   await tab.waitForFunction(() => events.length === 2, null, {polling: 50});
   await tab.waitForTimeout(1100);
   assert.deepEqual(await tab.evaluate(() => events), ['auto', 'auto']);
-  await waitForLog(popup, 'Перемотка отменена — автопропуск выключен');
-  await waitForLog(popup, 'Перемотка отменена — кнопка недоступна');
+  await waitForLog(popup, /Seek canceled — auto-skip disabled|Перемотка отменена — автопропуск выключен/);
+  await waitForLog(popup, /Seek canceled — button unavailable|Перемотка отменена — кнопка недоступна/);
   assert.equal(await popup.locator('#count').textContent(), '0');
-  assert.equal(await popup.locator('#saved').textContent(), '0 с');
+  assert.match(await popup.locator('#saved').textContent(), /^0 [sс]$/);
 });
 
-async function waitForLog(popup, text) {
-  await popup.waitForFunction(value => document.querySelector('textarea').value.includes(value), text);
+async function waitForLog(popup, pattern) {
+  await popup.waitForFunction(source => new RegExp(source).test(document.querySelector('textarea').value), pattern.source);
+
 }
 
 test('diagnostics survive reopening, report blocked buttons, copy and clear independently', async t => {
   const {tab, popup} = await videoFixture(t);
-  await waitForLog(popup, 'скрыта кнопка или родитель');
+  await waitForLog(popup, /button or parent hidden|скрыта кнопка или родитель/);
   await tab.evaluate(() => {
     document.title = 'private-title';
     button.style.pointerEvents = 'none';
     button.parentElement.style.display = '';
   });
-  await waitForLog(popup, 'pointer-events: none');
+  await waitForLog(popup, /pointer-events: none/);
   await tab.evaluate(() => { button.disabled = true; });
-  await waitForLog(popup, 'недоступно — disabled');
+  await waitForLog(popup, /unavailable — disabled|недоступно — disabled/);
   await tab.evaluate(() => { button.remove(); });
-  await waitForLog(popup, 'не найдена в плеере');
+  await waitForLog(popup, /not found in player|не найдена в плеере/);
   await popup.reload();
   await popup.locator('summary').click();
-  await waitForLog(popup, 'не найдена в плеере');
+  await waitForLog(popup, /not found in player|не найдена в плеере/);
   const log = await popup.locator('textarea').inputValue();
-  assert.match(log, /Запуск v/);
-  assert.match(log, /Реклама — ad-showing ad-interrupting/);
+  assert.match(log, /Started v|Запуск v/);
+  assert.match(log, /Ad — ad-showing ad-interrupting|Реклама — ad-showing ad-interrupting/);
   assert.match(log, /pointer-events: none/);
-  assert.doesNotMatch(log, /private-title|fixture|https?:|blob:|Отправлен клик/);
+  assert.doesNotMatch(log, /private-title|fixture|https?:|blob:|Sent click|Отправлен клик/);
   // Do not touch the system clipboard during a test.
   await popup.evaluate(() => {
     navigator.clipboard.writeText = async text => { window.copied = text; };
@@ -218,7 +219,7 @@ test('diagnostics survive reopening, report blocked buttons, copy and clear inde
 
 test('session log is bounded and keeps writes from concurrent tabs', async t => {
   const {tab, popup} = await videoFixture(t);
-  await waitForLog(popup, 'скрыта кнопка или родитель');
+  await waitForLog(popup, /button or parent hidden|скрыта кнопка или родитель/);
   await popup.evaluate(() => chrome.storage.session.set({
     log: Array.from({length: 200}, (_, i) => 'entry-' + i)
   }));
@@ -227,8 +228,8 @@ test('session log is bounded and keeps writes from concurrent tabs', async t => 
     second.goto('https://www.youtube.com/watch?v=another'),
     tab.evaluate(() => { button.remove(); })
   ]);
-  await waitForLog(popup, 'не найдена в плеере');
-  await waitForLog(popup, 'скрыта кнопка или родитель');
+  await waitForLog(popup, /not found in player|не найдена в плеере/);
+  await waitForLog(popup, /button or parent hidden|скрыта кнопка или родитель/);
   const lines = await popup.evaluate(async () => (await chrome.storage.session.get('log')).log);
   assert.equal(lines.length, 200);
   assert.ok(!lines.includes('entry-0'));
@@ -256,18 +257,18 @@ test('two ads in one break, accounting for playback speed and one mute interval'
     button.parentElement.style.display = '';
   });
   await popup.waitForSelector('#count:text-is("2")');
-  await waitForLog(popup, 'восстановить звук');
+  await waitForLog(popup, /restore sound|восстановить звук/);
   const log = await popup.locator('textarea').inputValue();
   const stats = await readStats(popup);
   assert.equal(stats.unskippable, 0);
   assert.ok(stats.savedSeconds > 18 && stats.savedSeconds < 23.34, stats.savedSeconds);
-  assert.equal((log.match(/отключить звук/g) ?? []).length, 1);
-  assert.equal((log.match(/восстановить звук/g) ?? []).length, 1);
-  assert.equal((log.match(/Пропуск подтверждён/g) ?? []).length, 2);
+  assert.equal((log.match(/mute tab|отключить звук/g) ?? []).length, 1);
+  assert.equal((log.match(/restore sound|восстановить звук/g) ?? []).length, 1);
+  assert.equal((log.match(/Skip confirmed|Пропуск подтверждён/g) ?? []).length, 2);
   assert.equal(await tab.evaluate(() => events.filter(e => e === 'seek').length), 2);
   await popup.reload();
   await popup.waitForSelector('#count:text-is("2")');
-  assert.equal(await popup.locator('#saved').textContent(), Math.round(stats.savedSeconds) + ' с');
+  assert.equal(await popup.locator('#saved').textContent(), Math.round(stats.savedSeconds) + ' ' + await popup.evaluate(() => chrome.i18n.getMessage('seconds')));
   await popup.locator('summary').click();
   assert.ok(await popup.evaluate(() => document.body.offsetHeight < 600));
   await popup.locator('#reset').click();
@@ -280,7 +281,7 @@ test('completed ad without an available button is separate, even when auto skip 
   await popup.locator('#skip').uncheck();
   await tab.evaluate(() => { video.playbackRate = 12; });
   await popup.waitForSelector('#unskippable:text-is("1")');
-  await waitForLog(popup, 'Ролик завершён без доступной кнопки');
+  await waitForLog(popup, /Ad ended without an available Skip button|Ролик завершён без доступной кнопки/);
   assert.deepEqual(await readStats(popup), {skipped: 0, unskippable: 1, savedSeconds: 0});
   assert.deepEqual(await tab.evaluate(() => events), ['ended']);
   await tab.evaluate(async () => {
@@ -307,11 +308,11 @@ test('legacy clicks, ignored attempts and natural expiration do not become skips
     player.querySelector('.video-ads').className = '';
     video.playbackRate = 8;
   });
-  await waitForLog(popup, 'Отправлен клик №2');
-  await waitForLog(popup, 'Реклама закончилась');
+  await waitForLog(popup, /Sent click #2|Отправлен клик №2/);
+  await waitForLog(popup, /Ad break ended|Реклама закончилась/);
   assert.equal(await popup.locator('#count').textContent(), '0');
   assert.equal(await popup.locator('#unskippable').textContent(), '0');
-  assert.equal(await popup.locator('#saved').textContent(), '0 с');
+  assert.match(await popup.locator('#saved').textContent(), /^0 [sс]$/);
 });
 
 test('a manual skip after an ignored automatic click does not earn credit', async t => {
@@ -320,12 +321,12 @@ test('a manual skip after an ignored automatic click does not earn credit', asyn
     player.querySelector('.video-ads').className = '';
     button.parentElement.style.display = '';
   });
-  await waitForLog(popup, 'Отправлен клик №1');
+  await waitForLog(popup, /Sent click #1|Отправлен клик №1/);
   await tab.locator('button').click();
-  await waitForLog(popup, 'Реклама закончилась');
+  await waitForLog(popup, /Ad break ended|Реклама закончилась/);
   assert.deepEqual(await tab.evaluate(() => events), ['auto', 'manual']);
   assert.equal(await popup.locator('#count').textContent(), '0');
-  assert.equal(await popup.locator('#saved').textContent(), '0 с');
+  assert.match(await popup.locator('#saved').textContent(), /^0 [sс]$/);
   assert.equal(await popup.locator('#unskippable').textContent(), '0');
 });
 
@@ -357,19 +358,41 @@ test('two delayed resets with a replacement button in a background tab', async t
     });
     button.parentElement.style.display = '';
   });
-  await waitForLog(popup, 'сброс видео');
+  await waitForLog(popup, /video reset|сброс видео/);
   assert.equal(await popup.locator('#count').textContent(), '0');
   await popup.waitForSelector('#count:text-is("2")', {timeout: 22000});
-  await waitForLog(popup, 'восстановить звук');
+  await waitForLog(popup, /restore sound|восстановить звук/);
   const log = await popup.locator('textarea').inputValue();
   const stats = await readStats(popup);
   assert.deepEqual(await tab.evaluate(() => events), ['auto', 'seek', 'auto', 'seek']);
-  assert.equal((log.match(/сброс видео/g) ?? []).length, 2);
-  assert.equal((log.match(/Пропуск подтверждён/g) ?? []).length, 2);
-  assert.equal((log.match(/восстановить звук/g) ?? []).length, 1);
-  assert.match(log, /начался следующий ролик/);
-  assert.match(log, /выход из рекламы/);
-  assert.doesNotMatch(log, /Перемотка отменена|нет подтверждения|Ошибка —|blob:|https?:/);
+  assert.equal((log.match(/video reset|сброс видео/g) ?? []).length, 2);
+  assert.equal((log.match(/Skip confirmed|Пропуск подтверждён/g) ?? []).length, 2);
+  assert.equal((log.match(/restore sound|восстановить звук/g) ?? []).length, 1);
+  assert.match(log, /next video started|начался следующий ролик/);
+  assert.match(log, /left ad mode|выход из рекламы/);
+  assert.doesNotMatch(log, /Seek canceled|no confirmation|Error —|Перемотка отменена|нет подтверждения|Ошибка —|blob:|https?:/);
   assert.equal(stats.unskippable, 0);
   assert.ok(stats.savedSeconds > 7 && stats.savedSeconds < 13, stats.savedSeconds);
+});
+
+test('popup, description and diagnostic log follow Chrome UI language', async t => {
+  const {popup} = await videoFixture(t);
+  await waitForLog(popup, /button or parent hidden|скрыта кнопка или родитель/);
+  const result = await popup.evaluate(() => ({
+    ui: chrome.i18n.getUILanguage(),
+    lang: document.documentElement.lang,
+    description: chrome.runtime.getManifest().description,
+    label: document.querySelector('label').innerText.trim(),
+    copy: document.querySelector('#copy').textContent,
+    log: document.querySelector('textarea').value,
+    time: formatTime(3661)
+  }));
+  const ru = /^ru(?:-|$)/i.test(result.ui);
+  assert.equal(result.lang, ru ? 'ru' : 'en');
+  assert.equal(result.label, ru ? 'Пропускать рекламу' : 'Automatically skip ads');
+  assert.equal(result.copy, ru ? 'Скопировать журнал' : 'Copy log');
+  assert.equal(result.time, ru ? '1 ч 1 мин 1 с' : '1 h 1 min 1 s');
+  assert.match(result.description, ru ? /рекламу/ : /YouTube ads/);
+  assert.match(result.log, ru ? /Запуск v/ : /Started v/);
+  assert.doesNotMatch(result.log, /\$\w+\$|__MSG_/);
 });

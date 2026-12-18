@@ -20,6 +20,7 @@ def build(tag=None):
     # Only ship runtime files. Keep manifest.json directly at the ZIP root.
     files = {'manifest.json', 'popup.js', 'popup.css', manifest['action']['default_popup'],
              manifest['background']['service_worker'], *manifest['icons'].values()}
+    files.update(path.relative_to(EXT).as_posix() for path in EXT.glob('_locales/*/messages.json'))
     for script in manifest['content_scripts']:
         files.update(script['js'])
         files.update(script.get('css', []))

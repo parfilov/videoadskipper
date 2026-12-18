@@ -1,0 +1,485 @@
+{
+  "language": {
+    "message": "ru"
+  },
+  "description": {
+    "message": "Автоматически пропускает рекламу на YouTube, когда доступна кнопка пропуска, и отключает звук на время рекламы."
+  },
+  "skipAds": {
+    "message": "Пропускать рекламу"
+  },
+  "muteAds": {
+    "message": "Отключать звук рекламы"
+  },
+  "statistics": {
+    "message": "Статистика"
+  },
+  "timeSaved": {
+    "message": "Сэкономлено времени"
+  },
+  "reset": {
+    "message": "Сбросить"
+  },
+  "resetHint": {
+    "message": "Обнулить статистику"
+  },
+  "savedHint": {
+    "message": "Оценка с учётом скорости воспроизведения"
+  },
+  "skipped": {
+    "message": "Пропущено"
+  },
+  "noButton": {
+    "message": "Без кнопки"
+  },
+  "noButtonHint": {
+    "message": "Ролики, завершившиеся без доступной кнопки пропуска"
+  },
+  "diagnostics": {
+    "message": "Журнал диагностики"
+  },
+  "logDescription": {
+    "message": "Последние 200 событий со всех вкладок YouTube. Записи хранятся до перезапуска Chrome."
+  },
+  "events": {
+    "message": "События"
+  },
+  "emptyLog": {
+    "message": "Пока нет записей. Обновите вкладку YouTube."
+  },
+  "copyLog": {
+    "message": "Скопировать журнал"
+  },
+  "clearLog": {
+    "message": "Очистить"
+  },
+  "hours": {
+    "message": "ч"
+  },
+  "minutes": {
+    "message": "мин"
+  },
+  "seconds": {
+    "message": "с"
+  },
+  "copied": {
+    "message": "Журнал скопирован"
+  },
+  "copyHint": {
+    "message": "Текст выделен. Нажмите ⌘C или Ctrl+C."
+  },
+  "cleared": {
+    "message": "Журнал очищен"
+  },
+  "clearFailed": {
+    "message": "Не удалось очистить журнал"
+  },
+  "confirmed": {
+    "message": "Пропуск подтверждён ($METHOD$), сэкономлено ≈ $TIME$ с",
+    "placeholders": {
+      "method": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    }
+  },
+  "seek": {
+    "message": "перемотка"
+  },
+  "click": {
+    "message": "клик"
+  },
+  "noSkip": {
+    "message": "Ролик завершён без доступной кнопки пропуска"
+  },
+  "statsFailed": {
+    "message": "Не удалось записать статистику"
+  },
+  "saveStats": {
+    "message": "запись статистики"
+  },
+  "logFailed": {
+    "message": "Не удалось сохранить запись"
+  },
+  "errorStage": {
+    "message": "Ошибка — $STAGE$ ($ERROR$)",
+    "placeholders": {
+      "stage": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "buttonStatus": {
+    "message": "Кнопка — $STATE$",
+    "placeholders": {
+      "state": {
+        "content": "$1"
+      }
+    }
+  },
+  "seekCanceled": {
+    "message": "Перемотка отменена — $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "muteTab": {
+    "message": "отключить звук"
+  },
+  "restoreSound": {
+    "message": "восстановить звук"
+  },
+  "requestOk": {
+    "message": "Запрос «$ACTION$» обработан",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "requestFailed": {
+    "message": "Запрос «$ACTION$» не выполнен",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitConfirmation": {
+    "message": "Ожидание подтверждения до 12 с, вкладка=$TAB$",
+    "placeholders": {
+      "tab": {
+        "content": "$1"
+      }
+    }
+  },
+  "rechecking": {
+    "message": "Повторная проверка через $TIME$ мс",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "skipOff": {
+    "message": "автопропуск выключен"
+  },
+  "playerReplaced": {
+    "message": "плеер заменён"
+  },
+  "adOver": {
+    "message": "реклама закончилась"
+  },
+  "buttonChanged": {
+    "message": "кнопка исчезла или изменилась"
+  },
+  "notAdvanced": {
+    "message": "позиция не продвинулась"
+  },
+  "checkPlayer": {
+    "message": "проверка плеера"
+  },
+  "extensionOff": {
+    "message": "расширение отключено"
+  },
+  "changePlayer": {
+    "message": "смена плеера"
+  },
+  "playerFound": {
+    "message": "Плеер найден"
+  },
+  "playerMissing": {
+    "message": "Плеер не найден"
+  },
+  "active": {
+    "message": "активна"
+  },
+  "adState": {
+    "message": "Реклама — $STATE$, вкладка=$TAB$",
+    "placeholders": {
+      "state": {
+        "content": "$1"
+      },
+      "tab": {
+        "content": "$2"
+      }
+    }
+  },
+  "adEnded": {
+    "message": "Реклама закончилась"
+  },
+  "waitTransition": {
+    "message": "ожидание перехода"
+  },
+  "buttonUnavailable": {
+    "message": "кнопка недоступна"
+  },
+  "buttonReplaced": {
+    "message": "кнопка заменена"
+  },
+  "prepareSeek": {
+    "message": "подготовка перемотки"
+  },
+  "sentClick": {
+    "message": "Отправлен клик №$NUMBER$, вкладка=$TAB$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      },
+      "tab": {
+        "content": "$2"
+      }
+    }
+  },
+  "settings": {
+    "message": "Автопропуск=$SKIP$, отключение звука=$MUTE$",
+    "placeholders": {
+      "skip": {
+        "content": "$1"
+      },
+      "mute": {
+        "content": "$2"
+      }
+    }
+  },
+  "startup": {
+    "message": "Запуск v$VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "mediaEvent": {
+    "message": "событие $EVENT$, readyState=$STATE$",
+    "placeholders": {
+      "event": {
+        "content": "$1"
+      },
+      "state": {
+        "content": "$2"
+      }
+    }
+  },
+  "tabVisibility": {
+    "message": "вкладка=$TAB$",
+    "placeholders": {
+      "tab": {
+        "content": "$1"
+      }
+    }
+  },
+  "leaving": {
+    "message": "уход со страницы"
+  },
+  "loadSettings": {
+    "message": "загрузка настроек"
+  },
+  "afterSeek": {
+    "message": "После перемотки +$TIME$ мс — $DETAILS$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "details": {
+        "content": "$2"
+      }
+    }
+  },
+  "timeout": {
+    "message": "нет подтверждения за 12 с, пропуск не зачтён"
+  },
+  "lostButton": {
+    "message": "кнопка стала недоступна"
+  },
+  "videoReset": {
+    "message": "сброс видео, ожидание перехода"
+  },
+  "playState": {
+    "message": "readyState=$STATE$, пауза=$PAUSED$, позиция=$POSITION$",
+    "placeholders": {
+      "state": {
+        "content": "$1"
+      },
+      "paused": {
+        "content": "$2"
+      },
+      "position": {
+        "content": "$3"
+      }
+    }
+  },
+  "noVideo": {
+    "message": "видео отсутствует"
+  },
+  "waiting": {
+    "message": "ожидание, $STATE$, кнопка=$BUTTON$",
+    "placeholders": {
+      "state": {
+        "content": "$1"
+      },
+      "button": {
+        "content": "$2"
+      }
+    }
+  },
+  "nextVideo": {
+    "message": "начался следующий ролик"
+  },
+  "adExit": {
+    "message": "выход из рекламы"
+  },
+  "endEvent": {
+    "message": "событие ended"
+  },
+  "interrupted": {
+    "message": "наблюдение прервано при смене страницы или плеера"
+  },
+  "none": {
+    "message": "нет"
+  },
+  "ended": {
+    "message": "завершено"
+  },
+  "paused": {
+    "message": "пауза"
+  },
+  "playing": {
+    "message": "воспроизведение"
+  },
+  "videoInfo": {
+    "message": "$STATE$, t=$POS$/$DURATION$, скорость=$RATE$×, доступно до $END$, readyState=$READY$, видно=$VISIBLE$",
+    "placeholders": {
+      "state": {
+        "content": "$1"
+      },
+      "pos": {
+        "content": "$2"
+      },
+      "duration": {
+        "content": "$3"
+      },
+      "rate": {
+        "content": "$4"
+      },
+      "end": {
+        "content": "$5"
+      },
+      "ready": {
+        "content": "$6"
+      },
+      "visible": {
+        "content": "$7"
+      }
+    }
+  },
+  "noAdClass": {
+    "message": "нет класса ad-showing"
+  },
+  "videoCounts": {
+    "message": "видео в плеере=$TOTAL$, основных=$MAIN$, активных=$ACTIVE$. $INFO$",
+    "placeholders": {
+      "total": {
+        "content": "$1"
+      },
+      "main": {
+        "content": "$2"
+      },
+      "active": {
+        "content": "$3"
+      },
+      "info": {
+        "content": "$4"
+      }
+    }
+  },
+  "videoStatus": {
+    "message": "Видео — $INFO$",
+    "placeholders": {
+      "info": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSource": {
+    "message": "источник не задан"
+  },
+  "sameSource": {
+    "message": "источник совпадает с основным видео"
+  },
+  "noDuration": {
+    "message": "длительность неизвестна"
+  },
+  "hiddenButton": {
+    "message": "скрыта кнопка или родитель (display=$DISPLAY$, visibility=$VISIBILITY$, opacity=$OPACITY$)",
+    "placeholders": {
+      "display": {
+        "content": "$1"
+      },
+      "visibility": {
+        "content": "$2"
+      },
+      "opacity": {
+        "content": "$3"
+      }
+    }
+  },
+  "zeroSize": {
+    "message": "нулевой размер"
+  },
+  "outsideAd": {
+    "message": "кнопка вне рекламного блока"
+  },
+  "videoReplaced": {
+    "message": "элемент видео заменён"
+  },
+  "sourceChanged": {
+    "message": "сменился источник"
+  },
+  "durationChanged": {
+    "message": "изменилась длительность"
+  },
+  "alreadySeeking": {
+    "message": "уже идёт перемотка"
+  },
+  "endUnavailable": {
+    "message": "конец ролика недоступен"
+  },
+  "seekRequest": {
+    "message": "Запрошена перемотка до $TIME$ с",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "available": {
+    "message": "доступна ($SELECTOR$)",
+    "placeholders": {
+      "selector": {
+        "content": "$1"
+      }
+    }
+  },
+  "blocked": {
+    "message": "найдено $COUNT$, недоступно — $REASON$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "notFound": {
+    "message": "не найдена в плеере"
+  }
+}

@@ -13,8 +13,8 @@ input:checked::before {background: #101725; transform: translateX(15px)}
 section {padding: 14px 18px 16px; font-size: 13px; color: #becbe0; font-variant-numeric: tabular-nums}
 #saved {display: block; font-size: 24px; color: #53e3c2; margin: 3px 0 10px}
 #reset {font-size: 12px; padding: 2px 0 2px 8px}
-.metrics span {display: flex; flex: 1; align-items: center; justify-content: space-between}
-.metrics span + span {border-left: 1px solid #334055; padding-left: 12px}
+.metrics > span {display: flex; flex: 1; align-items: center; justify-content: space-between}
+.metrics > span + span {border-left: 1px solid #334055; padding-left: 12px}
 b {margin-left: 4px; color: #f5f8ff; font-size: 15px}
 button {border: none; background: transparent; color: inherit; cursor: pointer; font: inherit}
 button:hover {text-decoration: underline}

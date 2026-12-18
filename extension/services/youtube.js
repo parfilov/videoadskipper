@@ -19,27 +19,27 @@ const seconds = n => Number.isFinite(n) ? n.toFixed(2) : String(n);
 // Only log playback properties. Do not copy URLs, video IDs or page text into the log.
 function videoInfo(video) {
   const ranges = video.seekable;
-  const end = ranges.length ? seconds(ranges.end(ranges.length - 1)) : 'нет';
-  const state = video.ended ? 'завершено' : video.paused ? 'пауза' : video.seeking ? 'перемотка' : 'воспроизведение';
-  return state + ', t=' + seconds(video.currentTime) + '/' + seconds(video.duration) +
-    ', скорость=' + video.playbackRate + '×, доступно до ' + end + ', readyState=' + video.readyState + ', видно=' + visible(video);
+  const end = ranges.length ? seconds(ranges.end(ranges.length - 1)) : msg('none');
+  const state = video.ended ? msg('ended') : video.paused ? msg('paused') : video.seeking ? msg('seek') : msg('playing');
+  return msg('videoInfo', state, seconds(video.currentTime), seconds(video.duration),
+    video.playbackRate, end, video.readyState, visible(video));
 }
 
 function adVideo(player, log) {
-  const reject = reason => log('Перемотка отменена — ' + reason);
-  if (!player.classList.contains('ad-showing')) return reject('нет класса ad-showing');
+  const reject = reason => log(msg('seekCanceled', reason));
+  if (!player.classList.contains('ad-showing')) return reject(msg('noAdClass'));
   const candidates = [...player.querySelectorAll('.html5-video-container video.html5-main-video')];
   const videos = candidates.filter(v => !v.paused && !v.ended && visible(v));
   if (videos.length !== 1) {
     const total = player.querySelectorAll('video').length;
-    return reject('видео в плеере=' + total + ', основных=' + candidates.length +
-      ', активных=' + videos.length + '. ' + candidates.slice(0, 3).map(videoInfo).join(' | '));
+    return reject(msg('videoCounts', total, candidates.length, videos.length,
+      candidates.slice(0, 3).map(videoInfo).join(' | ')));
   }
   const [video] = videos;
-  log('Видео — ' + videoInfo(video));
-  if (!video.currentSrc) return reject('источник не задан');
-  if (video.currentSrc === contentSources.get(video)) return reject('источник совпадает с основным видео');
-  if (!Number.isFinite(video.duration) || video.duration <= 0) return reject('длительность неизвестна');
+  log(msg('videoStatus', videoInfo(video)));
+  if (!video.currentSrc) return reject(msg('noSource'));
+  if (video.currentSrc === contentSources.get(video)) return reject(msg('sameSource'));
+  if (!Number.isFinite(video.duration) || video.duration <= 0) return reject(msg('noDuration'));
   return video;
 }
 
@@ -51,10 +51,9 @@ function blockedBy(button) {
   const style = getComputedStyle(button);
   if (style.pointerEvents === 'none') return 'pointer-events: none';
   if (!visible(button)) {
-    return 'скрыта кнопка или родитель (display=' + style.display +
-      ', visibility=' + style.visibility + ', opacity=' + style.opacity + ')';
+    return msg('hiddenButton', style.display, style.visibility, style.opacity);
   }
-  if (!button.offsetWidth || !button.offsetHeight) return 'нулевой размер';
+  if (!button.offsetWidth || !button.offsetHeight) return msg('zeroSize');
 }
 
 // Each site registers one adapter in the extension's isolated world.
@@ -78,28 +77,28 @@ globalThis.videoService = {
     if (video && video.currentSrc !== contentSources.get(video)) return video;
   },
   prepareFallback(player, button, log, onSeek) {
-    const reject = reason => log('Перемотка отменена — ' + reason);
-    if (!button.closest('.video-ads, .ytp-ad-module')) return reject('кнопка вне рекламного блока');
+    const reject = reason => log(msg('seekCanceled', reason));
+    if (!button.closest('.video-ads, .ytp-ad-module')) return reject(msg('outsideAd'));
     const video = adVideo(player, log);
     if (!video) return;
     const {currentSrc, duration, currentTime} = video;
     return () => {
       const current = adVideo(player, log);
       if (!current) return;
-      if (current !== video) return reject('элемент видео заменён');
-      if (video.currentSrc !== currentSrc) return reject('сменился источник');
-      if (video.duration !== duration) return reject('изменилась длительность');
-      if (video.seeking) return reject('уже идёт перемотка');
+      if (current !== video) return reject(msg('videoReplaced'));
+      if (video.currentSrc !== currentSrc) return reject(msg('sourceChanged'));
+      if (video.duration !== duration) return reject(msg('durationChanged'));
+      if (video.seeking) return reject(msg('alreadySeeking'));
       if (video.currentTime <= currentTime) return 'waiting';
-      if (!button.closest('.video-ads, .ytp-ad-module')) return reject('кнопка вне рекламного блока');
+      if (!button.closest('.video-ads, .ytp-ad-module')) return reject(msg('outsideAd'));
       const ranges = video.seekable;
       if (!ranges.length || ranges.end(ranges.length - 1) < duration - 0.1) {
-        return reject('конец ролика недоступен');
+        return reject(msg('endUnavailable'));
       }
       const position = video.currentTime;
       video.currentTime = duration;
       onSeek(video, position);
-      log('Запрошена перемотка до ' + seconds(duration) + ' с');
+      log(msg('seekRequest', seconds(duration)));
     };
   },
   skipButton(player, report) {
@@ -111,10 +110,10 @@ globalThis.videoService = {
         reasons.add(reason);
         continue;
       }
-      report?.('доступна (' + skipSelectors.find(selector => button.matches(selector)) + ')');
+      report?.(msg('available', skipSelectors.find(selector => button.matches(selector))));
       return button;
     }
-    report?.(buttons.length ? 'найдено ' + buttons.length + ', недоступно — ' + [...reasons].join(', ') :
-      'не найдена в плеере');
+    report?.(buttons.length ? msg('blocked', buttons.length, [...reasons].join(', ')) :
+      msg('notFound'));
   }
 };

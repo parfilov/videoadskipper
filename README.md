@@ -18,21 +18,16 @@ This is a manual installation for desktop Chrome. Review the code before loading
 
 ## Controls and playback
 
-Both switches start enabled. The popup currently uses Russian labels.
+Both switches start enabled. The extension uses English by default. When Chrome’s interface is in Russian, the popup, diagnostic log and extension description switch to Russian automatically.
 
 | Control | What it does |
 | --- | --- |
-| Пропускать рекламу | Clicks the available Skip button. If the click has no effect, it checks that the same ad is playing and tries to seek to its end. |
-| Отключать звук рекламы | Mutes the entire tab during an ad break. A tab you muted yourself stays muted. |
-| Пропущено · Без кнопки | Counts confirmed skips and completed ads where no usable Skip button appeared. |
-| Сэкономлено времени | Estimates time saved using playback speed and the delay before the player switches. |
+| Automatically skip ads | Clicks the available Skip button. If the click has no effect, it checks that the same ad is playing and tries to seek to its end. |
+| Mute ads | Mutes the entire tab during an ad break. A tab you muted yourself stays muted. |
+| Skipped · No skip button | Counts confirmed skips and completed ads where no usable Skip button appeared. |
+| Time saved | Estimates time saved using playback speed and the delay before the player switches. |
 
-<details>
-<summary>Preview the popup with sample statistics</summary>
-
-![Extension popup showing both switches, estimated time saved and ad counts](docs/popup.png)
-
-</details>
+![Extension popup showing both switches, estimated time saved and ad counts](docs/popup-en.png)
 
 The extension waits for YouTube to offer a skip. Ads with no skip option play through. YouTube may display a short countdown after a skip. Only the main player on desktop YouTube is supported. Shorts, YouTube Music and players embedded on other sites are outside the current scope.
 
@@ -40,9 +35,15 @@ The extension waits for YouTube to offer a skip. Ads with no skip option play th
 
 To update, extract the latest ZIP and replace the extension files **in the same folder**. Open `chrome://extensions/`, click **Reload** on the extension card, then refresh YouTube. Wait for any ad break to finish before reloading. Updates are manual.
 
-If a skip fails, open **Журнал диагностики → Скопировать журнал** in the popup. Review the log before including it in a [bug report](https://github.com/parfilov/videoadskipper/issues). Mention your Chrome version and whether the tab was active, in the background or in Picture-in-Picture.
+If a skip fails, open **Diagnostic log → Copy log** in the popup. Review the log before including it in a [bug report](https://github.com/parfilov/videoadskipper/issues). Mention your Chrome version and whether the tab was active, in the background or in Picture-in-Picture.
 
 **Privacy.** The extension runs on `youtube.com` and `www.youtube.com`. It stores settings and counters locally. The last 200 diagnostic events stay in browser session storage. They include timestamps, tab numbers and player state. Page URLs and video titles are excluded. The extension sends no analytics or logs to external servers.
+
+## Support development
+
+If Video Ad Skipper makes listening easier, you can support development with a one-time donation.
+
+[![PayPal](docs/support/paypal.svg)](https://www.paypal.com/paypalme/wplovers) &nbsp; [![ЮMoney](docs/support/yoomoney.svg)](https://yoomoney.ru/to/4100175735257)
 
 [Development and release guide](docs/DEVELOPMENT.md) · [MIT License](LICENSE)
 
@@ -70,7 +71,7 @@ If a skip fails, open **Журнал диагностики → Скопиров
 
 ### Управление и воспроизведение
 
-Оба переключателя по умолчанию включены и работают независимо.
+Оба переключателя по умолчанию включены и работают независимо. Если язык интерфейса Chrome русский, окно расширения, журнал и описание автоматически отображаются на русском. Для всех остальных языков используется английский.
 
 | В окне расширения | Что означает |
 | --- | --- |
@@ -79,12 +80,7 @@ If a skip fails, open **Журнал диагностики → Скопиров
 | Пропущено · Без кнопки | Отдельно учитываются подтверждённые пропуски и завершившиеся ролики, для которых доступная кнопка пропуска так и не появилась. |
 | Сэкономлено времени | Примерная экономия с учётом скорости воспроизведения и задержки до перехода к следующему ролику. |
 
-<details>
-<summary>Посмотреть окно расширения с примером статистики</summary>
-
 ![Переключатели автопропуска и звука, экономия времени и счётчики](docs/popup.png)
-
-</details>
 
 Расширение ждёт, пока YouTube разрешит пропуск. Реклама без такой возможности проигрывается до конца. После пропуска YouTube иногда показывает короткий обратный отсчёт. Сейчас поддерживается основной плеер настольной версии YouTube. Shorts, YouTube Music и встроенные плееры на других сайтах пока не поддерживаются.
 
@@ -95,5 +91,11 @@ If a skip fails, open **Журнал диагностики → Скопиров
 Если пропуск не сработал, откройте **Журнал диагностики → Скопировать журнал**. Просмотрите записи перед отправкой в [GitHub Issues](https://github.com/parfilov/videoadskipper/issues). Укажите версию Chrome и режим просмотра — активная вкладка, фоновая или «Картинка в картинке».
 
 **Конфиденциальность.** Расширение работает на `youtube.com` и `www.youtube.com`. Настройки и счётчики хранятся локально. Последние 200 событий журнала сохраняются на время сеанса браузера. В журнал входят время, номера вкладок и состояние плеера. Адреса страниц и названия роликов туда не попадают. Расширение не отправляет аналитику или журналы на внешние серверы.
+
+### Поддержать проект
+
+Если с Video Ad Skipper стало удобнее слушать YouTube, можно поддержать разработку разовым донатом.
+
+[![PayPal](docs/support/paypal.svg)](https://www.paypal.com/paypalme/wplovers) &nbsp; [![ЮMoney](docs/support/yoomoney.svg)](https://yoomoney.ru/to/4100175735257)
 
 [Разработка и выпуск версий](docs/DEVELOPMENT.md) · [Лицензия MIT](LICENSE)

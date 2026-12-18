@@ -16,7 +16,11 @@ npm test
 
 Tests use a temporary browser profile with a local YouTube fixture and a short synthetic WebM. Set `CHROMIUM` to use a specific Chrome for Testing executable or `EXTENSION_DIR` to test an unpacked release. Run `node --test tests/statistics.test.cjs` for the standalone timing tests.
 
-To add a site, implement the adapter interface in `extension/services/`. Register only its domains in `manifest.json`, load the adapter before the tracker and controller, add local test fixtures and update the popup and README. Keep page text and source URLs out of diagnostic messages.
+To add a site, implement the adapter interface in `extension/services/`. Register only its domains in `manifest.json`, load i18n.js first, then the adapter, tracker and controller, add local test fixtures and update the popup and README. Keep page text and source URLs out of diagnostic messages.
+
+## Localization
+
+Chrome selects the catalog from `extension/_locales/` using the browser UI language. Keep the same keys and placeholders in `en/messages.json` and `ru/messages.json`. English is the fallback. The build packages the catalogs automatically. Keep support buttons and their assets in the README and `docs/support/` only.
 
 ## Make a release
 
@@ -39,6 +43,10 @@ The [release workflow](../.github/workflows/release.yml) validates the tag, test
 # Разработка и выпуск версий
 
 Для локальной установки выберите папку `extension/`. Сборка не требуется. Для разработки используйте Node.js 22 и Python 3.10 или новее. Команды для установки зависимостей и тестов приведены выше.
+
+## Локализация
+
+Chrome выбирает перевод из `extension/_locales/` по языку интерфейса браузера. Поддерживайте одинаковые ключи и параметры в `en/messages.json` и `ru/messages.json`. Базовый язык — английский. Оба перевода входят в ZIP автоматически.
 
 ## Публикация
 
@@ -79,7 +87,7 @@ GitHub Actions сверит тег с манифестом, проверит р�
 
 1. Создайте `extension/services/<site>.js` по образцу youtube.js. Определите в изолированном контексте `globalThis.videoService`. Метод `player()` возвращает плеер или null, `isAd(player)` определяет рекламную вставку, `skipButton(player, report)` возвращает доступную кнопку либо undefined. Для статистики длительности и роликов без кнопки реализуйте `media(player)`, возвращающий элемент рекламного видео.
 2. При необходимости добавьте `isSkipStyleTarget(element)` для отслеживания изменений стиля и `prepareFallback(player, button, log, onSeek)` для подготовки запасного действия. Перед первым кликом этот метод может вернуть функцию, которая при вызове повторно проверяет видео, запоминает позицию перед перемоткой и вызывает `onSeek(video, position)` сразу после успешного присваивания `currentTime` или возвращает `'waiting'` для повторной проверки. Вызов `report?.(state)` сообщает о состоянии кнопки, `log(line)` добавляет строку в журнал. Не передавайте туда адреса или текст страницы.
-3. Добавьте отдельную запись в content_scripts манифеста с точными доменами. Подключите адаптер, затем statistics.js и controller.js. Шаблоны сервисов не должны пересекаться. Сейчас контроллер рассчитан на один основной плеер в документе.
+3. Добавьте отдельную запись в content_scripts манифеста с точными доменами. Сначала подключите i18n.js, затем адаптер, statistics.js и controller.js. Шаблоны сервисов не должны пересекаться. Сейчас контроллер рассчитан на один основной плеер в документе.
 4. Обновите подпись в popup.html, описание манифеста и список сервисов в README. Добавьте тесты с имитацией страницы. Настройки и статистика общие для всех сервисов.
 
 Контроллер наблюдает за изменениями плеера и раз в секунду проверяет его замену. statistics.js отслеживает исход отдельного ролика. worker.js управляет звуком вкладки и последовательно записывает статистику. Для работы расширения сборка и npm не нужны.

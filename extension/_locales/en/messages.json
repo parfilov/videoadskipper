@@ -1,0 +1,485 @@
+{
+  "language": {
+    "message": "en"
+  },
+  "description": {
+    "message": "Automatically skip YouTube ads when the Skip button appears and mute the tab during ad breaks."
+  },
+  "skipAds": {
+    "message": "Automatically skip ads"
+  },
+  "muteAds": {
+    "message": "Mute ads"
+  },
+  "statistics": {
+    "message": "Statistics"
+  },
+  "timeSaved": {
+    "message": "Time saved"
+  },
+  "reset": {
+    "message": "Reset"
+  },
+  "resetHint": {
+    "message": "Reset all statistics"
+  },
+  "savedHint": {
+    "message": "Estimated time saved at the current playback speed"
+  },
+  "skipped": {
+    "message": "Skipped"
+  },
+  "noButton": {
+    "message": "No skip button"
+  },
+  "noButtonHint": {
+    "message": "Ads that ended without an available Skip button"
+  },
+  "diagnostics": {
+    "message": "Diagnostic log"
+  },
+  "logDescription": {
+    "message": "The last 200 events across YouTube tabs are kept until Chrome restarts."
+  },
+  "events": {
+    "message": "Events"
+  },
+  "emptyLog": {
+    "message": "No events yet. Reload your YouTube tab."
+  },
+  "copyLog": {
+    "message": "Copy log"
+  },
+  "clearLog": {
+    "message": "Clear"
+  },
+  "hours": {
+    "message": "h"
+  },
+  "minutes": {
+    "message": "min"
+  },
+  "seconds": {
+    "message": "s"
+  },
+  "copied": {
+    "message": "Log copied"
+  },
+  "copyHint": {
+    "message": "Text selected. Press ⌘C or Ctrl+C."
+  },
+  "cleared": {
+    "message": "Log cleared"
+  },
+  "clearFailed": {
+    "message": "Could not clear the log"
+  },
+  "confirmed": {
+    "message": "Skip confirmed ($METHOD$), saved ≈ $TIME$ s",
+    "placeholders": {
+      "method": {
+        "content": "$1"
+      },
+      "time": {
+        "content": "$2"
+      }
+    }
+  },
+  "seek": {
+    "message": "seek"
+  },
+  "click": {
+    "message": "click"
+  },
+  "noSkip": {
+    "message": "Ad ended without an available Skip button"
+  },
+  "statsFailed": {
+    "message": "Could not save statistics"
+  },
+  "saveStats": {
+    "message": "saving statistics"
+  },
+  "logFailed": {
+    "message": "Could not save log entry"
+  },
+  "errorStage": {
+    "message": "Error — $STAGE$ ($ERROR$)",
+    "placeholders": {
+      "stage": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "buttonStatus": {
+    "message": "Button — $STATE$",
+    "placeholders": {
+      "state": {
+        "content": "$1"
+      }
+    }
+  },
+  "seekCanceled": {
+    "message": "Seek canceled — $REASON$",
+    "placeholders": {
+      "reason": {
+        "content": "$1"
+      }
+    }
+  },
+  "muteTab": {
+    "message": "mute tab"
+  },
+  "restoreSound": {
+    "message": "restore sound"
+  },
+  "requestOk": {
+    "message": "Request processed — $ACTION$",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "requestFailed": {
+    "message": "Request failed — $ACTION$",
+    "placeholders": {
+      "action": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitConfirmation": {
+    "message": "Waiting up to 12 s for confirmation, tab=$TAB$",
+    "placeholders": {
+      "tab": {
+        "content": "$1"
+      }
+    }
+  },
+  "rechecking": {
+    "message": "Rechecking after $TIME$ ms",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "skipOff": {
+    "message": "auto-skip disabled"
+  },
+  "playerReplaced": {
+    "message": "player replaced"
+  },
+  "adOver": {
+    "message": "ad break ended"
+  },
+  "buttonChanged": {
+    "message": "button disappeared or changed"
+  },
+  "notAdvanced": {
+    "message": "playback position did not advance"
+  },
+  "checkPlayer": {
+    "message": "checking player"
+  },
+  "extensionOff": {
+    "message": "extension disabled"
+  },
+  "changePlayer": {
+    "message": "player changed"
+  },
+  "playerFound": {
+    "message": "Player found"
+  },
+  "playerMissing": {
+    "message": "Player not found"
+  },
+  "active": {
+    "message": "active"
+  },
+  "adState": {
+    "message": "Ad — $STATE$, tab=$TAB$",
+    "placeholders": {
+      "state": {
+        "content": "$1"
+      },
+      "tab": {
+        "content": "$2"
+      }
+    }
+  },
+  "adEnded": {
+    "message": "Ad break ended"
+  },
+  "waitTransition": {
+    "message": "waiting for transition"
+  },
+  "buttonUnavailable": {
+    "message": "button unavailable"
+  },
+  "buttonReplaced": {
+    "message": "button replaced"
+  },
+  "prepareSeek": {
+    "message": "preparing seek"
+  },
+  "sentClick": {
+    "message": "Sent click #$NUMBER$, tab=$TAB$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      },
+      "tab": {
+        "content": "$2"
+      }
+    }
+  },
+  "settings": {
+    "message": "Auto-skip=$SKIP$, mute ads=$MUTE$",
+    "placeholders": {
+      "skip": {
+        "content": "$1"
+      },
+      "mute": {
+        "content": "$2"
+      }
+    }
+  },
+  "startup": {
+    "message": "Started v$VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "mediaEvent": {
+    "message": "event $EVENT$, readyState=$STATE$",
+    "placeholders": {
+      "event": {
+        "content": "$1"
+      },
+      "state": {
+        "content": "$2"
+      }
+    }
+  },
+  "tabVisibility": {
+    "message": "tab=$TAB$",
+    "placeholders": {
+      "tab": {
+        "content": "$1"
+      }
+    }
+  },
+  "leaving": {
+    "message": "leaving the page"
+  },
+  "loadSettings": {
+    "message": "loading settings"
+  },
+  "afterSeek": {
+    "message": "After seek +$TIME$ ms — $DETAILS$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      },
+      "details": {
+        "content": "$2"
+      }
+    }
+  },
+  "timeout": {
+    "message": "no confirmation within 12 s, skip not counted"
+  },
+  "lostButton": {
+    "message": "button became unavailable"
+  },
+  "videoReset": {
+    "message": "video reset, waiting for transition"
+  },
+  "playState": {
+    "message": "readyState=$STATE$, paused=$PAUSED$, position=$POSITION$",
+    "placeholders": {
+      "state": {
+        "content": "$1"
+      },
+      "paused": {
+        "content": "$2"
+      },
+      "position": {
+        "content": "$3"
+      }
+    }
+  },
+  "noVideo": {
+    "message": "no video"
+  },
+  "waiting": {
+    "message": "waiting, $STATE$, button=$BUTTON$",
+    "placeholders": {
+      "state": {
+        "content": "$1"
+      },
+      "button": {
+        "content": "$2"
+      }
+    }
+  },
+  "nextVideo": {
+    "message": "next video started"
+  },
+  "adExit": {
+    "message": "left ad mode"
+  },
+  "endEvent": {
+    "message": "ended event"
+  },
+  "interrupted": {
+    "message": "tracking stopped on page or player change"
+  },
+  "none": {
+    "message": "none"
+  },
+  "ended": {
+    "message": "ended"
+  },
+  "paused": {
+    "message": "paused"
+  },
+  "playing": {
+    "message": "playing"
+  },
+  "videoInfo": {
+    "message": "$STATE$, t=$POS$/$DURATION$, speed=$RATE$×, seekable to $END$, readyState=$READY$, visible=$VISIBLE$",
+    "placeholders": {
+      "state": {
+        "content": "$1"
+      },
+      "pos": {
+        "content": "$2"
+      },
+      "duration": {
+        "content": "$3"
+      },
+      "rate": {
+        "content": "$4"
+      },
+      "end": {
+        "content": "$5"
+      },
+      "ready": {
+        "content": "$6"
+      },
+      "visible": {
+        "content": "$7"
+      }
+    }
+  },
+  "noAdClass": {
+    "message": "missing ad-showing class"
+  },
+  "videoCounts": {
+    "message": "videos in player=$TOTAL$, main=$MAIN$, active=$ACTIVE$. $INFO$",
+    "placeholders": {
+      "total": {
+        "content": "$1"
+      },
+      "main": {
+        "content": "$2"
+      },
+      "active": {
+        "content": "$3"
+      },
+      "info": {
+        "content": "$4"
+      }
+    }
+  },
+  "videoStatus": {
+    "message": "Video — $INFO$",
+    "placeholders": {
+      "info": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSource": {
+    "message": "source missing"
+  },
+  "sameSource": {
+    "message": "source matches the main video"
+  },
+  "noDuration": {
+    "message": "unknown duration"
+  },
+  "hiddenButton": {
+    "message": "button or parent hidden (display=$DISPLAY$, visibility=$VISIBILITY$, opacity=$OPACITY$)",
+    "placeholders": {
+      "display": {
+        "content": "$1"
+      },
+      "visibility": {
+        "content": "$2"
+      },
+      "opacity": {
+        "content": "$3"
+      }
+    }
+  },
+  "zeroSize": {
+    "message": "zero size"
+  },
+  "outsideAd": {
+    "message": "button outside ad container"
+  },
+  "videoReplaced": {
+    "message": "video element replaced"
+  },
+  "sourceChanged": {
+    "message": "source changed"
+  },
+  "durationChanged": {
+    "message": "duration changed"
+  },
+  "alreadySeeking": {
+    "message": "already seeking"
+  },
+  "endUnavailable": {
+    "message": "end of video not seekable"
+  },
+  "seekRequest": {
+    "message": "Requested seek to $TIME$ s",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "available": {
+    "message": "available ($SELECTOR$)",
+    "placeholders": {
+      "selector": {
+        "content": "$1"
+      }
+    }
+  },
+  "blocked": {
+    "message": "found $COUNT$, unavailable — $REASON$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "reason": {
+        "content": "$2"
+      }
+    }
+  },
+  "notFound": {
+    "message": "not found in player"
+  }
+}

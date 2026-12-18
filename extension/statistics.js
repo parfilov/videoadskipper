@@ -15,7 +15,7 @@ class AdTracker {
 
   trace(message) {
     const ms = Math.round(performance.now() - this.current.action.at);
-    this.log('После перемотки +' + ms + ' мс — ' + message);
+    this.log(msg('afterSeek', ms, message));
   }
 
   checkDeadline() {
@@ -23,7 +23,7 @@ class AdTracker {
     const action = this.current.action;
     if (performance.now() - action.at > SEEK_WINDOW_MS) {
       action.expired = true;
-      this.trace('нет подтверждения за 12 с, пропуск не зачтён');
+      this.trace(msg('timeout'));
     }
   }
 
@@ -35,13 +35,13 @@ class AdTracker {
     this.checkDeadline();
     if (!available && !action.lostButton) {
       action.lostButton = true;
-      this.trace('кнопка стала недоступна');
+      this.trace(msg('lostButton'));
     }
     const empty = !video || !video.currentSrc || (video.readyState === 0 &&
       video.paused && !Number.isFinite(video.duration) && video.currentTime === 0);
     if (empty && !action.reset) {
       action.reset = true;
-      this.trace('сброс видео, ожидание перехода');
+      this.trace(msg('videoReset'));
     }
     const changed = video && (video.currentSrc !== ad.src || video !== ad.video);
     const restarted = action.reset && video && !video.paused && video.currentTime < action.position;
@@ -54,9 +54,8 @@ class AdTracker {
       const elapsed = performance.now() - action.at;
       if (elapsed >= action.nextReport) {
         action.nextReport = elapsed + 2900;
-        const state = video ? 'readyState=' + video.readyState + ', пауза=' + video.paused +
-          ', позиция=' + video.currentTime.toFixed(2) : 'видео отсутствует';
-        this.trace('ожидание, ' + state + ', кнопка=' + available);
+        const state = video ? msg('playState', video.readyState, video.paused, video.currentTime.toFixed(2)) : msg('noVideo');
+        this.trace(msg('waiting', state, available));
       }
     }
     // After timeout only retry a still-playing original ad, never an empty player.
@@ -121,7 +120,7 @@ class AdTracker {
     ad.done = true;
     const action = ad.action;
     if (action?.method === 'seek') {
-      this.trace({next: 'начался следующий ролик', exit: 'выход из рекламы', ended: 'событие ended'}[reason]);
+      this.trace({next: msg('nextVideo'), exit: msg('adExit'), ended: msg('endEvent')}[reason]);
     }
     if (ad.manual) return;
     if (action) {
@@ -144,7 +143,7 @@ class AdTracker {
   }
 
   clear() {
-    if (this.waiting) this.trace('наблюдение прервано при смене страницы или плеера');
+    if (this.waiting) this.trace(msg('interrupted'));
     this.current = null;
   }
 }
